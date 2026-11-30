@@ -2169,6 +2169,10 @@
       "name": "Cressanda Railway Solutions Limited"
     },
     {
+      "ticker": "CRYSTALCP.NS",
+      "name": "Crystal Crop Protection Limited"
+    },
+    {
       "ticker": "CSBBANK.NS",
       "name": "CSB Bank Limited"
     },
@@ -3825,6 +3829,10 @@
       "name": "HEG Advanced Materials Limited"
     },
     {
+      "ticker": "HEGRAPHITE.NS",
+      "name": "HEG Limited"
+    },
+    {
       "ticker": "HEIDELBERG.NS",
       "name": "HeidelbergCement India Limited"
     },
@@ -5277,10 +5285,6 @@
       "name": "Lakshmi Mills Company Limited"
     },
     {
-      "ticker": "LAL.NS",
-      "name": "Lorenzini Apparels Limited"
-    },
-    {
       "ticker": "LALITHAA.NS",
       "name": "Lalithaa Jewellery Mart Limited"
     },
@@ -5579,6 +5583,10 @@
     {
       "ticker": "MAHABANK.NS",
       "name": "Bank of Maharashtra"
+    },
+    {
+      "ticker": "MAHACOAL.NS",
+      "name": "Mahanadi Coalfields Limited"
     },
     {
       "ticker": "MAHAPEXLTD.NS",
@@ -6089,6 +6097,10 @@
       "name": "Monte Carlo Fashions Limited"
     },
     {
+      "ticker": "MONTEIL.NS",
+      "name": "MONTEIL LIMITED"
+    },
+    {
       "ticker": "MORARJEE.NS",
       "name": "Morarjee Textiles Limited"
     },
@@ -6135,6 +6147,10 @@
     {
       "ticker": "MRF.NS",
       "name": "MRF Limited"
+    },
+    {
+      "ticker": "MROTEK.NS",
+      "name": "MRO-TEK Networks Limited"
     },
     {
       "ticker": "MRPL.NS",
@@ -6655,6 +6671,10 @@
     {
       "ticker": "OLECTRA.NS",
       "name": "Olectra Greentech Limited"
+    },
+    {
+      "ticker": "OLIL.NS",
+      "name": "Oneclick Logistics India Limited"
     },
     {
       "ticker": "OMAXAUTO.NS",
@@ -7251,6 +7271,10 @@
     {
       "ticker": "PRAXIS.NS",
       "name": "Praxis Home Retail Limited"
+    },
+    {
+      "ticker": "PRAXIS-RE3.NS",
+      "name": "Praxis Home Retail Limited-RE"
     },
     {
       "ticker": "PRECAM.NS",
@@ -8673,6 +8697,10 @@
       "name": "SML Mahindra Limited"
     },
     {
+      "ticker": "SMLMAH-RE.NS",
+      "name": "SML Mahindra Limited-RE"
+    },
+    {
       "ticker": "SMLT.NS",
       "name": "Sarthak Metals Limited"
     },
@@ -8779,6 +8807,10 @@
     {
       "ticker": "SPECTRUM.NS",
       "name": "Spectrum Electrical Industries Limited"
+    },
+    {
+      "ticker": "SPECTSTM.NS",
+      "name": "Spectrum Talent Management Limited"
     },
     {
       "ticker": "SPELS.NS",
@@ -9821,10 +9853,6 @@
       "name": "Usha Martin Education & Solutions Limited"
     },
     {
-      "ticker": "UMIYA-MRO.NS",
-      "name": "UMIYA BUILDCON LIMITED"
-    },
-    {
       "ticker": "UNICHEMLAB.NS",
       "name": "Unichem Laboratories Limited"
     },
@@ -10573,5 +10601,5 @@
       "name": "Zydus Wellness Limited"
     }
   ],
-  "count": 2643
+  "count": 2650
 }
