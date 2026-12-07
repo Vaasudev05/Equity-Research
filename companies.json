@@ -1601,6 +1601,10 @@
       "name": "Bonlon Industries Limited"
     },
     {
+      "ticker": "BONLON-RE.NS",
+      "name": "Bonlon Industries Limited-RE"
+    },
+    {
       "ticker": "BORANA.NS",
       "name": "Borana Weaves Limited"
     },
@@ -3097,6 +3101,10 @@
       "name": "Focus Lighting and Fixtures Limited"
     },
     {
+      "ticker": "FOODLINK.NS",
+      "name": "Foodlink F&B Holdings (India) Limited"
+    },
+    {
       "ticker": "FOODSIN.NS",
       "name": "Foods & Inns Limited"
     },
@@ -4343,6 +4351,10 @@
     {
       "ticker": "INDUSTOWER.NS",
       "name": "Indus Towers Limited"
+    },
+    {
+      "ticker": "INFINIUM.NS",
+      "name": "Infinium Pharmachem Limited"
     },
     {
       "ticker": "INFOBEAN.NS",
@@ -7273,10 +7285,6 @@
       "name": "Praxis Home Retail Limited"
     },
     {
-      "ticker": "PRAXIS-RE3.NS",
-      "name": "Praxis Home Retail Limited-RE"
-    },
-    {
       "ticker": "PRECAM.NS",
       "name": "Precision Camshafts Limited"
     },
@@ -7487,6 +7495,10 @@
     {
       "ticker": "RAINBOW.NS",
       "name": "Rainbow Childrens Medicare Limited"
+    },
+    {
+      "ticker": "RAJCC.NS",
+      "name": "Raj Consumer Care Limited"
     },
     {
       "ticker": "RAJESHEXPO.NS",
@@ -7787,10 +7799,6 @@
     {
       "ticker": "ROLLT.NS",
       "name": "Rollatainers Limited"
-    },
-    {
-      "ticker": "ROML.NS",
-      "name": "Raj Oil Mills Limited"
     },
     {
       "ticker": "ROSSARI.NS",
@@ -8695,10 +8703,6 @@
     {
       "ticker": "SMLMAH.NS",
       "name": "SML Mahindra Limited"
-    },
-    {
-      "ticker": "SMLMAH-RE.NS",
-      "name": "SML Mahindra Limited-RE"
     },
     {
       "ticker": "SMLT.NS",
@@ -10601,5 +10605,5 @@
       "name": "Zydus Wellness Limited"
     }
   ],
-  "count": 2650
+  "count": 2651
 }
