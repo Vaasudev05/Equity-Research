@@ -1157,6 +1157,10 @@
       "name": "Indef Manufacturing Limited"
     },
     {
+      "ticker": "BAJAJNIV.NS",
+      "name": "Bajaj Nivesh Limited"
+    },
+    {
       "ticker": "BAJAJST.NS",
       "name": "Bajaj Steel Industries Limited"
     },
@@ -1599,10 +1603,6 @@
     {
       "ticker": "BONLON.NS",
       "name": "Bonlon Industries Limited"
-    },
-    {
-      "ticker": "BONLON-RE.NS",
-      "name": "Bonlon Industries Limited-RE"
     },
     {
       "ticker": "BORANA.NS",
@@ -2821,6 +2821,10 @@
       "name": "eMudhra Limited"
     },
     {
+      "ticker": "ENCUBE.NS",
+      "name": "Encube Ethicals Limited"
+    },
+    {
       "ticker": "ENDURANCE.NS",
       "name": "Endurance Technologies Limited"
     },
@@ -3665,6 +3669,10 @@
       "name": "Gujarat Themis Biosyn Limited"
     },
     {
+      "ticker": "GUJVICTORY.NS",
+      "name": "Gujarat Victory Forgings Limited"
+    },
+    {
       "ticker": "GULFOILLUB.NS",
       "name": "Gulf Oil Lubricants India Limited"
     },
@@ -3947,10 +3955,6 @@
     {
       "ticker": "HINDUNILVR.NS",
       "name": "Hindustan Unilever Limited"
-    },
-    {
-      "ticker": "HINDWAREAP.NS",
-      "name": "Hindware Home Innovation Limited"
     },
     {
       "ticker": "HINDZINC.NS",
@@ -4403,6 +4407,10 @@
     {
       "ticker": "INSPIRISYS.NS",
       "name": "Inspirisys Solutions Limited"
+    },
+    {
+      "ticker": "INTEGRIS.NS",
+      "name": "Integris Medtech Limited"
     },
     {
       "ticker": "INTELLECT.NS",
@@ -5625,10 +5633,6 @@
       "name": "Mahindra Logistics Limited"
     },
     {
-      "ticker": "MAHSCOOTER.NS",
-      "name": "Maharashtra Scooters Limited"
-    },
-    {
       "ticker": "MAHSEAMLES.NS",
       "name": "Maharashtra Seamless Limited"
     },
@@ -5787,6 +5791,10 @@
     {
       "ticker": "MASTERTR.NS",
       "name": "Master Trust Limited"
+    },
+    {
+      "ticker": "MATANGI.NS",
+      "name": "Matangi Rubber Limited"
     },
     {
       "ticker": "MATRIMONY.NS",
@@ -6103,6 +6111,10 @@
     {
       "ticker": "MONEYVIEW.NS",
       "name": "Moneyview Limited"
+    },
+    {
+      "ticker": "MONOMARK.NS",
+      "name": "Monomark Engineering (India) Limited"
     },
     {
       "ticker": "MONTECARLO.NS",
@@ -8661,6 +8673,10 @@
       "name": "SJVN Limited"
     },
     {
+      "ticker": "SKCIL.NS",
+      "name": "Shri Keshav Cements and Infra Limited"
+    },
+    {
       "ticker": "SKFINDIA.NS",
       "name": "SKF India Limited"
     },
@@ -9205,6 +9221,10 @@
       "name": "Swan Defence and Heavy Industries Limited"
     },
     {
+      "ticker": "SWARA.NS",
+      "name": "Swara Baby Products Limited"
+    },
+    {
       "ticker": "SWARAJ.NS",
       "name": "Swaraj Suiting Limited"
     },
@@ -9287,6 +9307,10 @@
     {
       "ticker": "TANAA.NS",
       "name": "Taneja Aerospace & Aviation Limited"
+    },
+    {
+      "ticker": "TANFACIND.NS",
+      "name": "Tanfac Industries Limited"
     },
     {
       "ticker": "TANLA.NS",
@@ -9533,6 +9557,10 @@
       "name": "Twamev Construction and Infrastructure Limited"
     },
     {
+      "ticker": "TIERAMET.NS",
+      "name": "Tieramet Limited"
+    },
+    {
       "ticker": "TIGERLOGS.NS",
       "name": "Tiger Logistics (India) Limited"
     },
@@ -9599,6 +9627,10 @@
     {
       "ticker": "TMB.NS",
       "name": "Tamilnad Mercantile Bank Limited"
+    },
+    {
+      "ticker": "TMCINDIA.NS",
+      "name": "TMC Transformers (India) Limited"
     },
     {
       "ticker": "TMCV.NS",
@@ -9683,6 +9715,10 @@
     {
       "ticker": "TRAVELFOOD.NS",
       "name": "Travel Food Services Limited"
+    },
+    {
+      "ticker": "TRAVELPLUS.NS",
+      "name": "Travelstack Tech Limited"
     },
     {
       "ticker": "TREEHOUSE.NS",
@@ -10365,6 +10401,10 @@
       "name": "Wanbury Limited"
     },
     {
+      "ticker": "WARDINMOBI.NS",
+      "name": "Wardwizard Innovations & Mobility Limited"
+    },
+    {
       "ticker": "WATERBASE.NS",
       "name": "Waterbase Limited"
     },
@@ -10605,5 +10645,5 @@
       "name": "Zydus Wellness Limited"
     }
   ],
-  "count": 2651
+  "count": 2661
 }
