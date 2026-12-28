@@ -609,6 +609,10 @@
       "name": "Anik Industries Limited"
     },
     {
+      "ticker": "ANJALILAB.NS",
+      "name": "Anjali LabTech Limited"
+    },
+    {
       "ticker": "ANKITMETAL.NS",
       "name": "Ankit Metal & Power Limited"
     },
@@ -709,6 +713,10 @@
       "name": "Apoorva Leasing Finance and Investment Company Limited"
     },
     {
+      "ticker": "APPLCONTNR.NS",
+      "name": "APPL Containers Limited"
+    },
+    {
       "ticker": "APTECHT.NS",
       "name": "Aptech Limited"
     },
@@ -735,6 +743,10 @@
     {
       "ticker": "ARCL.NS",
       "name": "ARCL Organics Limited"
+    },
+    {
+      "ticker": "ARCOTECH.NS",
+      "name": "Arcotech Limited"
     },
     {
       "ticker": "ARDEE.NS",
@@ -971,6 +983,10 @@
     {
       "ticker": "ATLASCYCLE.NS",
       "name": "Atlas Cycles (Haryana) Limited"
+    },
+    {
+      "ticker": "ATOMBERG.NS",
+      "name": "Atomberg Technologies Limited"
     },
     {
       "ticker": "ATUL.NS",
@@ -1725,6 +1741,10 @@
       "name": "California Software Company Limited"
     },
     {
+      "ticker": "CAMLIN-RE1.NS",
+      "name": "Camlin Fine Sciences Limited-RE"
+    },
+    {
       "ticker": "CAMLINFINE.NS",
       "name": "Camlin Fine Sciences Limited"
     },
@@ -1779,6 +1799,10 @@
     {
       "ticker": "CARERATING.NS",
       "name": "CARE Ratings Limited"
+    },
+    {
+      "ticker": "CARLINDIA.NS",
+      "name": "Carlsberg India Limited"
     },
     {
       "ticker": "CARRARO.NS",
@@ -3029,6 +3053,10 @@
       "name": "Fermenta Biotech Limited"
     },
     {
+      "ticker": "FIBE.NS",
+      "name": "Social Worth Technologies Limited"
+    },
+    {
       "ticker": "FIBERWEB.NS",
       "name": "Fiberweb (India) Limited"
     },
@@ -3973,10 +4001,6 @@
       "name": "Hi-Tech Pipes Limited"
     },
     {
-      "ticker": "HITECHCORP.NS",
-      "name": "Hitech Corporation Limited"
-    },
-    {
       "ticker": "HITECHGEAR.NS",
       "name": "The Hi-Tech Gears Limited"
     },
@@ -4023,6 +4047,10 @@
     {
       "ticker": "HORIZONIND.NS",
       "name": "Horizon Industrial Parks Limited"
+    },
+    {
+      "ticker": "HOTELPOLO.NS",
+      "name": "Hotel Polo Towers Limited"
     },
     {
       "ticker": "HPAL.NS",
@@ -4219,6 +4247,10 @@
     {
       "ticker": "INA.NS",
       "name": "Insolation Energy Limited"
+    },
+    {
+      "ticker": "INCRDFIN.NS",
+      "name": "InCred Holdings Limited"
     },
     {
       "ticker": "INCREDIBLE.NS",
@@ -5205,6 +5237,10 @@
       "name": "Krishna Defence And Allied Industries Limited"
     },
     {
+      "ticker": "KRISHNAGVK.NS",
+      "name": "KRISHNA GVK LUXURY HOTELS LIMITED"
+    },
+    {
       "ticker": "KRITI.NS",
       "name": "Kriti Industries (India) Limited"
     },
@@ -5303,6 +5339,10 @@
     {
       "ticker": "LAKSHMIMIL.NS",
       "name": "Lakshmi Mills Company Limited"
+    },
+    {
+      "ticker": "LALBABA.NS",
+      "name": "Lalbaba Engineering Limited"
     },
     {
       "ticker": "LALITHAA.NS",
@@ -5897,6 +5937,10 @@
       "name": "Megastar Foods Limited"
     },
     {
+      "ticker": "MEHTAHITEC.NS",
+      "name": "Mehta Hitech Industries Limited"
+    },
+    {
       "ticker": "MEIL.NS",
       "name": "Mangal Electrical Industries Limited"
     },
@@ -5975,6 +6019,10 @@
     {
       "ticker": "MIIL.NS",
       "name": "Meghna Infracon Infrastructure Limited"
+    },
+    {
+      "ticker": "MILEGEARS.NS",
+      "name": "Milestone Gears Limited"
     },
     {
       "ticker": "MILKYMIST.NS",
@@ -6275,10 +6323,6 @@
     {
       "ticker": "NACLIND.NS",
       "name": "NACL Industries Limited"
-    },
-    {
-      "ticker": "NAGAFERT.NS",
-      "name": "Nagarjuna Fertilizers and Chemicals Limited"
     },
     {
       "ticker": "NAGREEKCAP.NS",
@@ -7351,6 +7395,10 @@
     {
       "ticker": "PRIORITY.NS",
       "name": "Priority Jewels Limited"
+    },
+    {
+      "ticker": "PRISMOYO.NS",
+      "name": "Oravel Stays Limited"
     },
     {
       "ticker": "PRISMX.NS",
@@ -8617,6 +8665,10 @@
       "name": "SIL Investments Limited"
     },
     {
+      "ticker": "SILLVERTON.NS",
+      "name": "Sillverton Industries Limited"
+    },
+    {
       "ticker": "SILVERTUC.NS",
       "name": "Silver Touch Technologies Limited"
     },
@@ -9201,6 +9253,10 @@
       "name": "Suzlon Energy Limited"
     },
     {
+      "ticker": "SVATANTRA.NS",
+      "name": "Svatantra Microfin Limited"
+    },
+    {
       "ticker": "SVGLOBAL.NS",
       "name": "S V Global Mill Limited"
     },
@@ -9287,10 +9343,6 @@
     {
       "ticker": "TAINWALCHM.NS",
       "name": "Tainwala Chemical and Plastic (I) Limited"
-    },
-    {
-      "ticker": "TAJGVK.NS",
-      "name": "Taj GVK Hotels & Resorts Limited"
     },
     {
       "ticker": "TAKE.NS",
@@ -9873,6 +9925,10 @@
       "name": "Ugro Capital Limited"
     },
     {
+      "ticker": "UJINPHARMA.NS",
+      "name": "Ujin Pharma Limited"
+    },
+    {
       "ticker": "UJJIVANSFB.NS",
       "name": "Ujjivan Small Finance Bank Limited"
     },
@@ -10127,6 +10183,10 @@
     {
       "ticker": "VERANDA.NS",
       "name": "Veranda Learning Solutions Limited"
+    },
+    {
+      "ticker": "VERITASFIN.NS",
+      "name": "Veritas Finance Limited"
     },
     {
       "ticker": "VERTOZ.NS",
@@ -10645,5 +10705,5 @@
       "name": "Zydus Wellness Limited"
     }
   ],
-  "count": 2661
+  "count": 2676
 }
