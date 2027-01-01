@@ -63,3 +63,21 @@ plus `.NS` (e.g. `RELIANCE.NS`). For BSE-only listings, use `.BO` instead.
   PESTLE rubric with bulk upload + "Inadequate Information" handling (auto
   on upload), and AI financial insights (manual, user-selected period)
 - Step 7: React frontend (Vercel-hosted, free) reading from your data store
+
+---
+
+## Signals, Holdings & Watchlist (NSE + BSE)
+
+**What it does.** `scripts/build_signals.py` runs every weekday at 4:20 PM IST (workflow *Update Signals*). For each symbol in `tracked.json` it resolves the Yahoo ticker (NSE first, then BSE), computes a 10-point trend checklist (EMA/SMA trend, ADX/DI, MACD, RSI, OBV, relative strength vs Nifty, 55-day breakout), applies overrides (extended price, Nifty bear regime, very high P/E) and writes `data/signals.json` with a BUY / HOLD / SELL rating, ATR-based stop and exit flags. The PORTFOLIO button in the dashboard shows it: Holdings on the left, Watchlist on the right.
+
+**Your lists stay private.** This repo is public, so holdings are *not* stored in it. They live in your browser (localStorage). On each device: PORTFOLIO → EDIT LISTS → import your Excel (col A = holdings, col C = watchlist) → Save. Then press **COPY tracked.json** and paste it over `tracked.json` in GitHub, so the daily job scans the same symbols. (`tracked.json` contains only symbol names, with no quantities or prices.)
+
+**Phone alerts (ntfy).** Install the ntfy app, subscribe to a long random topic name, then add repo secrets `NTFY_TOPIC` (required) and `ALERT_TICKERS` (optional, comma-separated, to limit alerts). A rating change is alerted only after it holds for two sessions.
+
+**First run.** Actions → *Update Weekly Company List* → Run (adds BSE-only companies to `companies.json`), then Actions → *Update Signals* → Run.
+
+**Unresolved symbols.** Anything not found on NSE/BSE appears in a banner. Add a spelling fix to `ALIASES` in `scripts/symbols.py`.
+
+**Caveat.** Trend indicators lag and whipsaw in range-bound markets. Treat signals as a screen, not advice, and back-test before relying on them.
+
+Tests: `python3 -m unittest discover -s tests`

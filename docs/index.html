@@ -1017,22 +1017,164 @@
     padding: 30px 20px;
     font-family: 'IBM Plex Mono', monospace;
   }
+
+  /* ============ Portfolio view (holdings + watchlist signals) ============ */
+  #portfolio-view { display: none; }
+  .pf-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pf-title { font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 0 0 4px; }
+  .pf-sub { font-size: 12px; color: var(--text-dim); font-family: 'IBM Plex Mono', monospace; }
+  .pf-actions { display: flex; gap: 8px; align-items: center; }
+  .pf-select {
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; padding: 6px 8px; border-radius: 5px;
+  }
+
+  .pf-banner {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 14px; margin-bottom: 10px; font-size: 12.5px; color: var(--text-dim);
+  }
+  .pf-banner b { color: var(--text); }
+  .pf-banner.warn { border-color: var(--accent-dim); }
+  .pf-regime { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; border: 1px solid var(--neutral); }
+  .pf-regime.bull { color: var(--gain); border-color: var(--gain); }
+  .pf-regime.bear { color: var(--loss); border-color: var(--loss); }
+  .pf-chg-chip { font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 4px; padding: 2px 7px; color: var(--text); }
+
+  .pf-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .pf-cols { grid-template-columns: 1fr; } }
+  .pf-col { padding: 16px; }
+  .pf-count { color: var(--accent); margin-left: 6px; font-family: 'IBM Plex Mono', monospace; }
+  .pf-summary { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 12px; }
+  .pf-pill { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; padding: 2px 8px; border-radius: 20px; border: 1px solid var(--border); color: var(--text-dim); }
+  .pf-pill b { color: var(--text); margin-right: 3px; }
+
+  .pf-row { border-top: 1px solid var(--border); }
+  .pf-row:first-child { border-top: none; }
+  .pf-row-main {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center;
+    padding: 10px 4px; cursor: pointer; border-radius: 6px;
+  }
+  .pf-row-main:hover, .pf-row-main:focus-visible { background: var(--panel-alt); outline: none; }
+  .pf-sym { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 13.5px; }
+  .pf-ex { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: var(--text-dim); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; margin-left: 6px; vertical-align: 1px; }
+  .pf-name { font-size: 11.5px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pf-px { text-align: right; font-family: 'IBM Plex Mono', monospace; }
+  .pf-price { font-size: 13px; }
+  .pf-chg { font-size: 11px; }
+  .pf-chg.gain { color: var(--gain); } .pf-chg.loss { color: var(--loss); }
+  .pf-sig { text-align: right; min-width: 96px; }
+  .pf-badge {
+    display: inline-block; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px;
+    letter-spacing: 0.03em; padding: 3px 9px; border-radius: 5px; border: 1px solid var(--neutral); color: var(--neutral); white-space: nowrap;
+  }
+  .pf-badge.strongbuy { background: var(--gain); border-color: var(--gain); color: #06160D; }
+  .pf-badge.buy { background: rgba(47,191,113,0.12); border-color: var(--gain); color: var(--gain); }
+  .pf-badge.hold { background: rgba(91,100,114,0.16); }
+  .pf-badge.sell { background: rgba(229,72,77,0.14); border-color: var(--loss); color: var(--loss); }
+  .pf-badge.na { color: var(--text-dim); border-style: dashed; }
+  .pf-score { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--text-dim); margin-top: 3px; }
+
+  .pf-chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 4px 8px; }
+  .pf-chip { font-size: 10.5px; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--border); color: var(--text-dim); }
+  .pf-chip.loss { color: var(--loss); border-color: var(--loss); }
+  .pf-chip.warn { color: var(--accent); border-color: var(--accent-dim); }
+  .pf-missing { padding: 0 4px 10px; font-size: 11.5px; color: var(--text-dim); }
+
+  .pf-detail { padding: 4px 6px 14px; }
+  .pf-note { font-size: 12.5px; line-height: 1.55; margin-bottom: 10px; }
+  .pf-flagbox { font-size: 12px; border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; border: 1px solid var(--border); }
+  .pf-flagbox ul { margin: 4px 0 0; padding-left: 18px; line-height: 1.55; }
+  .pf-flagbox.loss { border-color: var(--loss); color: var(--loss); }
+  .pf-flagbox.warn { border-color: var(--accent-dim); color: var(--accent); }
+  .pf-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; margin: 10px 0; }
+  @media (max-width: 640px) { .pf-checks { grid-template-columns: 1fr; } }
+  .pf-check { display: grid; grid-template-columns: 18px 1fr; gap: 6px; font-size: 12px; padding: 3px 0; }
+  .pf-mark { font-family: 'IBM Plex Mono', monospace; font-weight: 700; }
+  .pf-check.ok .pf-mark { color: var(--gain); } .pf-check.no .pf-mark { color: var(--loss); } .pf-check.skip .pf-mark { color: var(--neutral); }
+  .pf-check-detail { font-size: 10.5px; color: var(--text-dim); font-family: 'IBM Plex Mono', monospace; }
+  .pf-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 10px 0; }
+  .pf-level { background: var(--panel-alt); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; }
+  .pf-level .l { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); }
+  .pf-level .v { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; margin-top: 2px; }
+  .pf-detail-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .pf-spark { width: 140px; height: 34px; }
+  .pf-empty { text-align: center; padding: 60px 20px; color: var(--text-dim); }
+  .pf-empty .big { font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: var(--text); margin-bottom: 8px; }
+  .pf-inline { margin: 0 0 12px; font-size: 12px; color: var(--text-dim); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  .lists-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .lists-grid { grid-template-columns: 1fr; } }
+  .lists-grid label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 5px; }
+  .lists-grid textarea {
+    width: 100%; height: 230px; resize: vertical; background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 9px 10px; border-radius: 6px; outline: none;
+  }
+  .lists-grid textarea:focus { border-color: var(--accent); }
+  .lists-help { font-size: 11.5px; color: var(--text-dim); line-height: 1.6; margin: 0 0 12px; }
+  .lists-msg { font-size: 12px; margin: 10px 0 0; min-height: 18px; color: var(--accent); }
+  .lists-btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  /* phone: keep the top bar usable */
+  @media (max-width: 700px) {
+    .topbar { flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
+    .search-wrap { order: 5; flex-basis: 100%; max-width: none; }
+    main { padding: 16px 14px 48px; }
+    .pf-row-main { grid-template-columns: minmax(0, 1fr) auto; }
+    .pf-sig { grid-column: 1 / -1; text-align: left; display: flex; gap: 8px; align-items: center; }
+    .pf-score { display: inline; margin: 0; }
+  }
+
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
 <body>
 
 <div class="topbar">
-  <div class="wordmark">EQUITY<span>/</span>DASH</div>
+  <div class="wordmark" id="wordmark" style="cursor:pointer;">EQUITY<span>/</span>DASH</div>
   <div class="search-wrap">
     <input id="search-input" type="text" placeholder="Search company..." autocomplete="off" />
     <div id="search-dropdown"></div>
   </div>
   <div id="status" class="status-pill">Loading watchlist...</div>
+  <button class="upload-trigger" id="portfolio-btn" style="margin-left:6px;">PORTFOLIO</button>
   <button class="upload-trigger" id="manage-ai-btn" style="margin-left:6px;">MANAGE AIs</button>
 </div>
 
 <main>
+  <div id="portfolio-view">
+    <div class="pf-head">
+      <div>
+        <h2 class="pf-title">Portfolio signals</h2>
+        <div class="pf-sub" id="pf-sub">Loading signals…</div>
+      </div>
+      <div class="pf-actions">
+        <select class="pf-select" id="pf-sort" aria-label="Sort">
+          <option value="action">Action first</option>
+          <option value="score">Highest score</option>
+          <option value="chg">Day change</option>
+          <option value="name">A – Z</option>
+        </select>
+        <button class="upload-trigger" id="pf-edit-btn" type="button">EDIT LISTS</button>
+      </div>
+    </div>
+    <div id="pf-banners"></div>
+    <div class="pf-cols">
+      <section class="panel pf-col">
+        <div class="panel-title"><span>Holdings<span class="pf-count" id="pf-h-count"></span></span></div>
+        <div class="pf-summary" id="pf-h-summary"></div>
+        <div id="pf-h-list"></div>
+      </section>
+      <section class="panel pf-col">
+        <div class="panel-title"><span>Watchlist<span class="pf-count" id="pf-w-count"></span></span></div>
+        <div class="pf-summary" id="pf-w-summary"></div>
+        <div id="pf-w-list"></div>
+      </section>
+    </div>
+  </div>
+
+
   <div id="empty-state">
     <div class="big">Search a company to begin</div>
     <div>Data is pulled directly from your GitHub Actions pipeline.</div>
@@ -1200,6 +1342,37 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="lists-modal-overlay">
+  <div class="modal-box" style="max-width:720px;">
+    <div class="modal-header">
+      <span>Edit holdings &amp; watchlist</span>
+      <button class="modal-close" id="lists-close-btn" type="button">&times;</button>
+    </div>
+    <p class="lists-help">
+      One symbol per line (NSE or BSE, e.g. <b>BEL</b>, <b>M&amp;M</b>). Your lists are saved <b>only in this browser</b>, so your
+      holdings are never published with the public repo. To load them on another device, import the same Excel file there.
+    </p>
+    <div class="lists-grid">
+      <div><label for="lists-holdings">Holdings</label><textarea id="lists-holdings" spellcheck="false"></textarea></div>
+      <div><label for="lists-watchlist">Watchlist</label><textarea id="lists-watchlist" spellcheck="false"></textarea></div>
+    </div>
+    <p class="lists-help">
+      <b>Import from Excel / CSV:</b> holdings in column A, watchlist in column C (blank rows are ignored).
+      <input type="file" id="lists-file" accept=".xlsx,.xls,.csv" style="display:block;margin-top:6px;font-size:12px;color:var(--text-dim);" />
+    </p>
+    <div class="lists-btn-row">
+      <button class="save-bundle-btn" id="lists-save-btn" type="button" style="margin:0;">Save lists</button>
+      <button class="upload-trigger" id="lists-copy-btn" type="button">COPY tracked.json</button>
+    </div>
+    <div class="lists-msg" id="lists-msg" role="status"></div>
+    <p class="lists-help" style="margin-top:8px;">
+      The daily scan only covers symbols in <b>tracked.json</b> in your GitHub repo. After adding new symbols, use
+      <b>Copy tracked.json</b> and paste it over that file on GitHub; they appear here after the next scan.
+    </p>
+  </div>
+</div>
+
+
 <div class="modal-overlay" id="ai-modal-overlay">
   <div class="modal-box">
     <div class="modal-header">
@@ -1364,11 +1537,16 @@ async function loadWatchlist() {
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     watchlist = data.companies;
-    statusEl.textContent = watchlist.length + " NSE companies available";
+    statusEl.textContent = companiesLabel();
   } catch (err) {
     statusEl.textContent = "Could not load company list — check GITHUB_USER/REPO config";
     console.error(err);
   }
+}
+
+function companiesLabel() {
+  const bse = watchlist.filter(function (e) { return e.exchange === "BSE"; }).length;
+  return (watchlist.length - bse) + " NSE + " + bse + " BSE companies";
 }
 
 function renderDropdown(filtered) {
@@ -1380,7 +1558,7 @@ function renderDropdown(filtered) {
   filtered.slice(0, 12).forEach(function (entry) {
     const item = document.createElement("div");
     item.className = "search-item";
-    item.innerHTML = '<span class="name">' + entry.name + '</span><span class="sector">' + entry.ticker.replace(".NS", "") + '</span>';
+    item.innerHTML = '<span class="name">' + entry.name + '</span><span class="sector">' + (entry.symbol || entry.ticker.replace(/\.(NS|BO)$/, "")) + (entry.exchange === "BSE" ? " · BSE" : "") + '</span>';
     item.addEventListener("click", function () {
       searchInput.value = entry.name;
       dropdown.classList.remove("open");
@@ -1395,7 +1573,7 @@ searchInput.addEventListener("input", function () {
   const q = searchInput.value.trim().toLowerCase();
   if (!q) { dropdown.classList.remove("open"); return; }
   const filtered = watchlist.filter(function (e) {
-    return e.name.toLowerCase().indexOf(q) !== -1 || e.ticker.toLowerCase().indexOf(q) !== -1;
+    return e.name.toLowerCase().indexOf(q) !== -1 || e.ticker.toLowerCase().indexOf(q) !== -1 || (e.symbol || "").toLowerCase().indexOf(q) !== -1;
   });
   renderDropdown(filtered);
 });
@@ -1405,6 +1583,7 @@ document.addEventListener("click", function (e) {
 });
 
 async function selectTicker(ticker, fallbackName) {
+  const pv = document.getElementById("portfolio-view"); if (pv) pv.style.display = "none";
   statusEl.textContent = "Loading " + ticker + "...";
   emptyState.style.display = "none";
   dashboard.classList.remove("visible");
@@ -1424,7 +1603,7 @@ async function selectTicker(ticker, fallbackName) {
       price_ranges: {},
     };
 
-    statusEl.textContent = watchlist.length + " NSE companies available";
+    statusEl.textContent = companiesLabel();
     renderDashboard();
     await loadPriceRange(currentRange);
     loadTechnicals();
@@ -1439,6 +1618,7 @@ async function selectTicker(ticker, fallbackName) {
   } catch (err) {
     statusEl.textContent = "Could not load data for " + ticker;
     console.error(err);
+    if (!dashboard.classList.contains("visible") && typeof showPortfolio === "function") showPortfolio();
   }
 }
 
@@ -1737,6 +1917,7 @@ function renderTechnicals(rows) {
   const badge = document.getElementById("tech-signal-badge");
   badge.innerHTML =
     '<div class="signal-badge ' + cls + '">' + signal + '</div>' +
+    (typeof screenerLine === "function" ? screenerLine(currentRecord.ticker) : "") +
     '<ul class="signal-reasons">' + reasons.map(function (r) { return "<li>" + r + "</li>"; }).join("") + '</ul>' +
     '<div class="signal-disclaimer">Rule-based read of MACD, RSI and ADX only — weigh this against your own fundamental view, not a standalone recommendation.</div>';
 
@@ -3365,7 +3546,411 @@ function renderAuditSection() {
   });
 }
 
+/* ============================================================
+   PORTFOLIO VIEW: holdings (left) and watchlist (right)
+   Signals come from data/signals.json, built daily by
+   scripts/build_signals.py. The two lists live only in this
+   browser (localStorage), so your holdings are never published
+   with the public repo.
+   ============================================================ */
+const LISTS_KEY = "equity_dash_lists";
+const portfolioView = document.getElementById("portfolio-view");
+let signalsData = null;        // contents of data/signals.json
+let signalsByYahoo = {};       // "BEL.NS" -> stock record
+let userLists = { holdings: [], watchlist: [] };
+let pfExpanded = {};           // symbol -> true while its detail is open
+
+function esc(s) {
+  return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function (ch) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+  });
+}
+function rupee(n) {
+  const v = fmtNumber(n, 2);
+  return v === null ? "—" : "₹" + v;
+}
+function signalClass(sig) {
+  return sig === "STRONG BUY" ? "strongbuy" : sig === "BUY" ? "buy" : sig === "HOLD" ? "hold" : sig === "SELL" ? "sell" : "na";
+}
+
+/* ---------- lists (browser storage) ---------- */
+function loadLists() {
+  try {
+    const raw = localStorage.getItem(LISTS_KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d && Array.isArray(d.holdings) && Array.isArray(d.watchlist)) {
+        return { holdings: d.holdings, watchlist: d.watchlist };
+      }
+    }
+  } catch (err) { console.warn("Could not read saved lists", err); }
+  return { holdings: [], watchlist: [] };
+}
+function saveLists(lists) {
+  try { localStorage.setItem(LISTS_KEY, JSON.stringify(lists)); return true; }
+  catch (err) { console.warn("Could not save lists", err); return false; }
+}
+
+const LIST_HEADER_WORDS = ["HOLDINGS", "HOLDING", "WATCHLIST", "SYMBOL", "SYMBOLS", "TICKER", "TICKERS", "STOCK", "STOCKS", "NAME", "COMPANY", "SCRIP"];
+function parseSymbols(text) {
+  const out = [], seen = {};
+  String(text || "").split(/[\n\r,;\t]+/).forEach(function (part) {
+    let s = part.trim().toUpperCase().replace(/\s+/g, "").replace(/^(NSE|BSE):/, "");
+    if (!s || s.length > 25 || !/^[A-Z0-9&.\-_]+$/.test(s)) return;
+    if (LIST_HEADER_WORDS.indexOf(s) !== -1) return;
+    if (!seen[s]) { seen[s] = true; out.push(s); }
+  });
+  return out;
+}
+function normaliseLists(holdingsArr, watchArr) {
+  const holdings = parseSymbols(holdingsArr.join("\n"));
+  const inH = {};
+  holdings.forEach(function (s) { inH[s] = true; });
+  const watch = parseSymbols(watchArr.join("\n"));
+  const overlap = watch.filter(function (s) { return inH[s]; });
+  return { holdings: holdings, watchlist: watch.filter(function (s) { return !inH[s]; }), overlap: overlap };
+}
+
+/* ---------- signals file ---------- */
+async function loadSignals() {
+  try {
+    const res = await fetch(RAW_BASE + "/data/signals.json");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    signalsData = await res.json();
+    signalsByYahoo = {};
+    Object.keys(signalsData.stocks || {}).forEach(function (k) {
+      const s = signalsData.stocks[k];
+      if (s.yahoo) signalsByYahoo[s.yahoo] = s;
+    });
+  } catch (err) {
+    console.warn("signals.json not available", err);
+    signalsData = null;
+    signalsByYahoo = {};
+  }
+}
+function stockFor(sym) { return signalsData && signalsData.stocks ? (signalsData.stocks[sym] || null) : null; }
+function isUnresolved(sym) { return !!(signalsData && (signalsData.unresolved || []).indexOf(sym) !== -1); }
+
+/* ---------- sorting & summary ---------- */
+function actionRank(s, kind) {
+  if (!s) return 9;
+  const order = kind === "holdings"
+    ? { "SELL": 0, "HOLD": 1, "BUY": 2, "STRONG BUY": 3 }
+    : { "STRONG BUY": 0, "BUY": 1, "HOLD": 2, "SELL": 3 };
+  let r = order[s.signal];
+  if (r === undefined) r = 8;
+  if (kind === "holdings" && s.exit_flags && s.exit_flags.length && r > 0) r -= 0.5;
+  return r;
+}
+function scoreRatio(s) { return s && s.possible ? s.score / s.possible : -1; }
+function sortSymbols(list, kind, mode) {
+  return list.slice().sort(function (a, b) {
+    const sa = stockFor(a), sb = stockFor(b);
+    let d = 0;
+    if (mode === "score") d = scoreRatio(sb) - scoreRatio(sa);
+    else if (mode === "chg") d = ((sb && sb.change_pct !== null) ? sb.change_pct : -999) - ((sa && sa.change_pct !== null) ? sa.change_pct : -999);
+    else if (mode === "action") d = actionRank(sa, kind) - actionRank(sb, kind) || (scoreRatio(sb) - scoreRatio(sa));
+    return d || (a < b ? -1 : a > b ? 1 : 0);
+  });
+}
+function summaryHTML(list, kind) {
+  const counts = { "STRONG BUY": 0, "BUY": 0, "HOLD": 0, "SELL": 0 };
+  let exits = 0;
+  list.forEach(function (sym) {
+    const s = stockFor(sym);
+    if (s && counts[s.signal] !== undefined) counts[s.signal]++;
+    if (s && kind === "holdings" && s.exit_flags && s.exit_flags.length) exits++;
+  });
+  let h = "";
+  ["STRONG BUY", "BUY", "HOLD", "SELL"].forEach(function (k) {
+    h += '<span class="pf-pill"><b>' + counts[k] + '</b>' + k.toLowerCase() + '</span>';
+  });
+  if (kind === "holdings" && exits) h += '<span class="pf-pill" style="color:var(--loss);border-color:var(--loss);"><b>' + exits + '</b>exit watch</span>';
+  return h;
+}
+
+/* ---------- rows ---------- */
+function sparkSVG(values) {
+  if (!values || values.length < 2) return "";
+  const w = 140, h = 34, min = Math.min.apply(null, values), max = Math.max.apply(null, values), span = (max - min) || 1;
+  const pts = values.map(function (v, i) {
+    return (i / (values.length - 1) * w).toFixed(1) + "," + (h - 3 - (v - min) / span * (h - 6)).toFixed(1);
+  }).join(" ");
+  const up = values[values.length - 1] >= values[0];
+  return '<svg class="pf-spark" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true"><polyline fill="none" stroke="' +
+    (up ? "var(--gain)" : "var(--loss)") + '" stroke-width="1.6" points="' + pts + '"/></svg>';
+}
+
+function detailHTML(s, kind) {
+  const i = s.ind || {};
+  let h = '<div class="pf-note">' + esc(s.note) + '</div>';
+  if (kind === "holdings" && s.exit_flags && s.exit_flags.length) {
+    h += '<div class="pf-flagbox loss"><b>Exit watch</b><ul>' + s.exit_flags.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>";
+  }
+  if (s.cautions && s.cautions.length) {
+    h += '<div class="pf-flagbox warn"><b>Cautions</b><ul>' + s.cautions.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>";
+  }
+  h += '<div class="pf-checks">' + (s.conditions || []).map(function (c) {
+    const cls = c.ok === true ? "ok" : c.ok === false ? "no" : "skip";
+    const mark = c.ok === true ? "✓" : c.ok === false ? "✗" : "–";
+    return '<div class="pf-check ' + cls + '"><span class="pf-mark">' + mark + '</span><div><div>' + esc(c.label) +
+      '</div><div class="pf-check-detail">' + esc(c.detail) + '</div></div></div>';
+  }).join("") + "</div>";
+
+  const lv = [
+    ["Suggested stop", s.stop !== null && s.stop !== undefined ? rupee(s.stop) + (s.risk_pct !== null && s.risk_pct !== undefined ? " (−" + fmtNumber(s.risk_pct, 1) + "%)" : (s.stop_breached ? " (broken)" : "")) : "—"],
+    ["ATR (14)", i.atr !== null && i.atr !== undefined ? rupee(i.atr) + " · " + fmtNumber(i.atr_pct, 1) + "%" : "—"],
+    ["50 EMA", rupee(i.ema50)],
+    ["200-day avg", i.sma200 !== null && i.sma200 !== undefined ? rupee(i.sma200) : "n/a"],
+    ["From 52-wk high", i.pct_from_52w_high !== null && i.pct_from_52w_high !== undefined ? fmtNumber(i.pct_from_52w_high, 1) + "%" : "—"],
+    ["vs Nifty (3M)", i.rs63 !== null && i.rs63 !== undefined ? (i.rs63 >= 0 ? "+" : "") + fmtNumber(i.rs63, 1) + " pts" : "n/a"],
+    ["ADX · RSI", (i.adx !== null && i.adx !== undefined ? fmtNumber(i.adx, 0) : "—") + " · " + (i.rsi !== null && i.rsi !== undefined ? fmtNumber(i.rsi, 0) : "—")],
+  ];
+  h += '<div class="pf-levels">' + lv.map(function (x) {
+    return '<div class="pf-level"><div class="l">' + x[0] + '</div><div class="v">' + x[1] + '</div></div>';
+  }).join("") + "</div>";
+  h += '<div class="pf-detail-foot">' + sparkSVG(s.spark) +
+    '<button class="upload-trigger pf-open-btn" type="button" data-sym="' + esc(s.symbol) + '">OPEN CHART &amp; FINANCIALS →</button></div>';
+  return h;
+}
+
+function rowHTML(sym, kind) {
+  const s = stockFor(sym);
+  if (!s) {
+    const msg = isUnresolved(sym)
+      ? "Symbol not found on NSE or BSE. Check the spelling, or add a fix to ALIASES in scripts/symbols.py."
+      : (signalsData ? "Not in the daily scan yet. Add it to tracked.json (EDIT LISTS → Copy tracked.json)." : "Signals are not available yet.");
+    return '<div class="pf-row" data-sym="' + esc(sym) + '"><div class="pf-row-main" style="cursor:default;"><div><span class="pf-sym">' +
+      esc(sym) + '</span></div><div></div><div class="pf-sig"><span class="pf-badge na">NO DATA</span></div></div><div class="pf-missing">' + msg + '</div></div>';
+  }
+  const chg = s.change_pct;
+  const chgHtml = chg === null || chg === undefined ? "" :
+    '<div class="pf-chg ' + (chg >= 0 ? "gain" : "loss") + '">' + (chg >= 0 ? "+" : "") + fmtNumber(chg, 2) + "%</div>";
+  const chips = [];
+  if (kind === "holdings" && s.exit_flags && s.exit_flags.length) chips.push('<span class="pf-chip loss">Exit watch · ' + s.exit_flags.length + "</span>");
+  (s.flags || []).forEach(function (f) { chips.push('<span class="pf-chip warn">' + esc(f) + "</span>"); });
+  (s.cautions || []).forEach(function (c) { chips.push('<span class="pf-chip warn">⚠ ' + esc(c) + "</span>"); });
+  const open = !!pfExpanded[sym];
+  const label = s.signal === "N/A" ? "TOO NEW" : s.signal;
+  return '<div class="pf-row" data-sym="' + esc(sym) + '" data-kind="' + kind + '">' +
+    '<div class="pf-row-main" role="button" tabindex="0" aria-expanded="' + open + '">' +
+      '<div style="min-width:0;"><div><span class="pf-sym">' + esc(sym) + '</span><span class="pf-ex">' + esc(s.exchange) + '</span></div>' +
+        '<div class="pf-name">' + esc(s.name) + '</div></div>' +
+      '<div class="pf-px"><div class="pf-price">' + rupee(s.price) + '</div>' + chgHtml + '</div>' +
+      '<div class="pf-sig"><span class="pf-badge ' + signalClass(s.signal) + '">' + esc(label) + '</span>' +
+        (s.possible ? '<span class="pf-score">' + s.score + "/" + s.possible + "</span>" : "") + '</div>' +
+    '</div>' +
+    (chips.length ? '<div class="pf-chips">' + chips.join("") + "</div>" : "") +
+    (open ? '<div class="pf-detail">' + detailHTML(s, kind) + "</div>" : "") +
+    "</div>";
+}
+
+/* ---------- whole view ---------- */
+function bannersHTML() {
+  let h = "";
+  if (!signalsData) {
+    return '<div class="pf-banner warn"><b>No signals yet.</b> In GitHub open Actions → "Update Signals" → Run workflow. The first run takes a few minutes; refresh this page after it finishes.</div>';
+  }
+  const m = signalsData.market || {};
+  const regime = m.regime || "Unknown";
+  const meaning = { "Bull": "Nifty is in an uptrend: buy signals count at full strength.",
+    "Neutral": "Nifty is mixed: be selective with new buys.",
+    "Bear": "Nifty is below its 200-day average: buy signals are downgraded one notch.",
+    "Unknown": "Benchmark data was unavailable." }[regime];
+  h += '<div class="pf-banner"><span class="pf-regime ' + regime.toLowerCase() + '">MARKET: ' + esc(regime.toUpperCase()) + "</span><span>" + meaning +
+    (m.close ? " Nifty " + fmtNumber(m.close, 0) + (m.sma200 ? " vs 200-day " + fmtNumber(m.sma200, 0) : "") + "." : "") + "</span></div>";
+
+  if (signalsData.as_of) {
+    const ageDays = Math.floor((Date.now() - new Date(signalsData.as_of + "T00:00:00").getTime()) / 86400000);
+    if (ageDays > 4) {
+      h += '<div class="pf-banner warn"><b>Signals are ' + ageDays + ' days old.</b> Check that the "Update Signals" workflow is still running (GitHub pauses scheduled workflows in repos with no recent activity).</div>';
+    }
+  }
+  const mine = {};
+  userLists.holdings.concat(userLists.watchlist).forEach(function (s) { mine[s] = true; });
+  const changes = (signalsData.changes || []).filter(function (c) { return mine[c.symbol]; });
+  if (changes.length) {
+    h += '<div class="pf-banner"><b>Changed in the last run:</b>' + changes.slice(0, 10).map(function (c) {
+      return '<span class="pf-chg-chip" title="' + esc(c.why) + '">' + esc(c.symbol) + " " + esc(c.from) + " → " + esc(c.to) + "</span>";
+    }).join("") + "</div>";
+  }
+  const missing = Object.keys(mine).filter(function (s) { return isUnresolved(s); });
+  if (missing.length) {
+    h += '<div class="pf-banner warn"><b>' + missing.length + " symbol(s) not found on NSE or BSE:</b> " + missing.map(esc).join(", ") + "</div>";
+  }
+  return h;
+}
+
+function renderPortfolio() {
+  const mode = document.getElementById("pf-sort").value;
+  const sub = document.getElementById("pf-sub");
+  if (signalsData && signalsData.as_of) {
+    const d = new Date(signalsData.as_of + "T00:00:00");
+    sub.textContent = "As of " + d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) +
+      " · " + Object.keys(signalsData.stocks || {}).length + " stocks scanned";
+  } else {
+    sub.textContent = signalsData === null ? "No signal data loaded" : "";
+  }
+  document.getElementById("pf-banners").innerHTML = bannersHTML();
+
+  [["h", "holdings", "No holdings yet. Click EDIT LISTS to import your Excel file."],
+   ["w", "watchlist", "No watchlist yet. Click EDIT LISTS to import your Excel file."]].forEach(function (cfg) {
+    const list = userLists[cfg[1]];
+    document.getElementById("pf-" + cfg[0] + "-count").textContent = list.length ? "(" + list.length + ")" : "";
+    document.getElementById("pf-" + cfg[0] + "-summary").innerHTML = list.length && signalsData ? summaryHTML(list, cfg[1]) : "";
+    document.getElementById("pf-" + cfg[0] + "-list").innerHTML = list.length
+      ? sortSymbols(list, cfg[1], mode).map(function (sym) { return rowHTML(sym, cfg[1]); }).join("")
+      : '<div class="pf-missing">' + cfg[2] + "</div>";
+  });
+}
+
+function showPortfolio() {
+  emptyState.style.display = "none";
+  dashboard.classList.remove("visible");
+  dropdown.classList.remove("open");
+  portfolioView.style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+function openStock(sym) {
+  const s = stockFor(sym);
+  const ticker = s ? s.yahoo : sym + ".NS";
+  const name = s ? s.name : sym;
+  searchInput.value = name;
+  selectTicker(ticker, name);
+}
+
+function togglePfRow(rowEl) {
+  const sym = rowEl.getAttribute("data-sym");
+  const kind = rowEl.getAttribute("data-kind");
+  const s = stockFor(sym);
+  if (!s) return;
+  pfExpanded[sym] = !pfExpanded[sym];
+  const holder = document.createElement("div");
+  holder.innerHTML = rowHTML(sym, kind);
+  rowEl.replaceWith(holder.firstChild);
+}
+
+portfolioView.addEventListener("click", function (e) {
+  const openBtn = e.target.closest(".pf-open-btn");
+  if (openBtn) { openStock(openBtn.getAttribute("data-sym")); return; }
+  const main = e.target.closest(".pf-row-main");
+  if (main && main.closest(".pf-row").getAttribute("data-kind")) togglePfRow(main.closest(".pf-row"));
+});
+portfolioView.addEventListener("keydown", function (e) {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("pf-row-main")) {
+    e.preventDefault();
+    if (e.target.closest(".pf-row").getAttribute("data-kind")) togglePfRow(e.target.closest(".pf-row"));
+  }
+});
+document.getElementById("pf-sort").addEventListener("change", renderPortfolio);
+document.getElementById("portfolio-btn").addEventListener("click", showPortfolio);
+document.getElementById("wordmark").addEventListener("click", showPortfolio);
+
+/* ---------- edit lists window ---------- */
+const listsOverlay = document.getElementById("lists-modal-overlay");
+const listsHoldingsEl = document.getElementById("lists-holdings");
+const listsWatchEl = document.getElementById("lists-watchlist");
+const listsMsgEl = document.getElementById("lists-msg");
+
+function openListsModal() {
+  listsHoldingsEl.value = userLists.holdings.join("\n");
+  listsWatchEl.value = userLists.watchlist.join("\n");
+  listsMsgEl.textContent = "";
+  listsOverlay.classList.add("open");
+}
+function closeListsModal() { listsOverlay.classList.remove("open"); }
+document.getElementById("pf-edit-btn").addEventListener("click", openListsModal);
+document.getElementById("lists-close-btn").addEventListener("click", closeListsModal);
+listsOverlay.addEventListener("click", function (e) { if (e.target === listsOverlay) closeListsModal(); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeListsModal(); });
+
+document.getElementById("lists-save-btn").addEventListener("click", function () {
+  const n = normaliseLists(parseSymbols(listsHoldingsEl.value), parseSymbols(listsWatchEl.value));
+  userLists = { holdings: n.holdings, watchlist: n.watchlist };
+  const stored = saveLists(userLists);
+  listsHoldingsEl.value = n.holdings.join("\n");
+  listsWatchEl.value = n.watchlist.join("\n");
+  let msg = "Saved " + n.holdings.length + " holdings and " + n.watchlist.length + " watchlist symbols.";
+  if (n.overlap.length) msg += " " + n.overlap.join(", ") + " appear in both lists and were kept in Holdings only.";
+  if (!stored) msg += " Your browser blocked storage, so these lists will be lost when you close the page.";
+  if (signalsData) {
+    const notScanned = n.holdings.concat(n.watchlist).filter(function (s) { return !stockFor(s) && !isUnresolved(s); });
+    if (notScanned.length) msg += " Not in tracked.json yet: " + notScanned.slice(0, 8).join(", ") + (notScanned.length > 8 ? " and " + (notScanned.length - 8) + " more" : "") + ".";
+  }
+  listsMsgEl.textContent = msg;
+  renderPortfolio();
+});
+
+document.getElementById("lists-copy-btn").addEventListener("click", function () {
+  const all = parseSymbols(listsHoldingsEl.value + "\n" + listsWatchEl.value);
+  const text = JSON.stringify({
+    note: "Symbols the daily scan covers (NSE first, then BSE). This file does not say which are holdings and which are watchlist - that stays in your browser.",
+    tickers: all
+  }, null, 1);
+  function done(ok) { listsMsgEl.textContent = ok ? "Copied " + all.length + " symbols. Paste over tracked.json in your GitHub repo." : "Could not copy automatically. Select the text in the boxes and copy it manually."; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
+  } else { fallbackCopy(text, done); }
+});
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+  document.body.removeChild(ta);
+  done(ok);
+}
+
+document.getElementById("lists-file").addEventListener("change", function (e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  if (!window.XLSX) { listsMsgEl.textContent = "The Excel reader did not load (offline?). Paste the symbols into the boxes instead."; return; }
+  const reader = new FileReader();
+  reader.onload = function () {
+    try {
+      const wb = XLSX.read(new Uint8Array(reader.result), { type: "array" });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, blankrows: true, defval: "" });
+      const colA = [], colC = [];
+      rows.forEach(function (r) { colA.push(r[0]); colC.push(r[2]); });
+      const holdings = parseSymbols(colA.join("\n"));
+      let watch = parseSymbols(colC.join("\n"));
+      if (!watch.length) {  // sheet with only two columns: use column B
+        watch = parseSymbols(rows.map(function (r) { return r[1]; }).join("\n"));
+      }
+      listsHoldingsEl.value = holdings.join("\n");
+      listsWatchEl.value = watch.join("\n");
+      listsMsgEl.textContent = "Loaded " + holdings.length + " holdings and " + watch.length + " watchlist symbols from " + file.name + ". Review them, then press Save lists.";
+    } catch (err) {
+      console.error(err);
+      listsMsgEl.textContent = "Could not read that file. Use .xlsx or .csv with holdings in column A and watchlist in column C.";
+    }
+    e.target.value = "";
+  };
+  reader.readAsArrayBuffer(file);
+});
+
+/* ---------- screener signal line inside the single-stock Technicals panel ---------- */
+function screenerLine(ticker) {
+  const s = signalsByYahoo[ticker];
+  if (!s || !s.signal) return "";
+  return '<div class="pf-inline"><span>Screener signal (full checklist):</span><span class="pf-badge ' + signalClass(s.signal) + '">' +
+    esc(s.signal) + "</span>" + (s.possible ? "<span>" + s.score + "/" + s.possible + "</span>" : "") +
+    (s.stop !== null && s.stop !== undefined ? "<span>· suggested stop " + rupee(s.stop) + "</span>" : "") + "</div>";
+}
+
+async function initPortfolio() {
+  userLists = loadLists();
+  showPortfolio();
+  renderPortfolio();
+  await loadSignals();
+  renderPortfolio();
+}
+
 loadWatchlist();
+initPortfolio();
+
 </script>
 </body>
 </html>
