@@ -74,6 +74,8 @@ plus `.NS` (e.g. `RELIANCE.NS`). For BSE-only listings, use `.BO` instead.
 
 **Phone alerts (ntfy).** Install the ntfy app, subscribe to a long random topic name, then add repo secrets `NTFY_TOPIC` (required) and `ALERT_TICKERS` (optional, comma-separated, to limit alerts). A rating change is alerted only after it holds for two sessions.
 
+**If "Update Signals" is missing in Actions**, the hidden `.github` folder wasn't uploaded. In GitHub choose Add file → Create new file, type `.github/workflows/update-signals.yml` as the name (typing the slashes creates the folders), paste the contents of the `update-signals.yml` file from this update, and commit.
+
 **First run.** Actions → *Update Weekly Company List* → Run (adds BSE-only companies to `companies.json`), then Actions → *Update Signals* → Run.
 
 **Unresolved symbols.** Anything not found on NSE/BSE appears in a banner. Add a spelling fix to `ALIASES` in `scripts/symbols.py`.
