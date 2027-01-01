@@ -1397,10 +1397,6 @@
       "name": "BF Utilities Limited"
     },
     {
-      "ticker": "BGLOBAL.NS",
-      "name": "Bharatiya Global Infomedia Limited"
-    },
-    {
       "ticker": "BGRENERGY.NS",
       "name": "BGR Energy Systems Limited"
     },
@@ -1741,10 +1737,6 @@
       "name": "California Software Company Limited"
     },
     {
-      "ticker": "CAMLIN-RE1.NS",
-      "name": "Camlin Fine Sciences Limited-RE"
-    },
-    {
       "ticker": "CAMLINFINE.NS",
       "name": "Camlin Fine Sciences Limited"
     },
@@ -1893,10 +1885,6 @@
       "name": "Cera Sanitaryware Limited"
     },
     {
-      "ticker": "CEREBRAINT.NS",
-      "name": "Cerebra Integrated Technologies Limited"
-    },
-    {
       "ticker": "CESC.NS",
       "name": "CESC Limited"
     },
@@ -2011,10 +1999,6 @@
     {
       "ticker": "CLSEL.NS",
       "name": "Chaman Lal Setia Exports Limited"
-    },
-    {
-      "ticker": "CMICABLES.NS",
-      "name": "CMI Limited"
     },
     {
       "ticker": "CMLL.NS",
@@ -2699,10 +2683,6 @@
     {
       "ticker": "EDELWEISS.NS",
       "name": "Edelweiss Financial Services Limited"
-    },
-    {
-      "ticker": "EDUCOMP.NS",
-      "name": "Educomp Solutions Limited"
     },
     {
       "ticker": "EFCIL.NS",
@@ -4977,6 +4957,10 @@
       "name": "Kaynes Technology India Limited"
     },
     {
+      "ticker": "KBUILD.NS",
+      "name": "Krishna Buildspace Limited"
+    },
+    {
       "ticker": "KCP.NS",
       "name": "KCP Limited"
     },
@@ -5375,10 +5359,6 @@
     {
       "ticker": "LAOPALA.NS",
       "name": "La Opala RG Limited"
-    },
-    {
-      "ticker": "LASA.NS",
-      "name": "Lasa Supergenerics Limited"
     },
     {
       "ticker": "LASERPOWER.NS",
@@ -7593,10 +7573,6 @@
       "name": "Raj Television Network Limited"
     },
     {
-      "ticker": "RAJVIR.NS",
-      "name": "Rajvir Industries Limited"
-    },
-    {
       "ticker": "RALLIS.NS",
       "name": "Rallis India Limited"
     },
@@ -8285,6 +8261,10 @@
       "name": "Som Distilleries & Breweries Limited"
     },
     {
+      "ticker": "SDE.NS",
+      "name": "Sagar Defence Engineering Limited"
+    },
+    {
       "ticker": "SEAMECLTD.NS",
       "name": "Seamec Limited"
     },
@@ -8311,10 +8291,6 @@
     {
       "ticker": "SEKURITIND.NS",
       "name": "Saint Gobain Sekurit India Limited"
-    },
-    {
-      "ticker": "SELMC.NS",
-      "name": "SEL Manufacturing Company Limited"
     },
     {
       "ticker": "SEMAC.NS",
@@ -8735,10 +8711,6 @@
     {
       "ticker": "SKFINDUS.NS",
       "name": "SKF India (Industrial) Limited"
-    },
-    {
-      "ticker": "SKIL.NS",
-      "name": "SKIL Infrastructure Limited"
     },
     {
       "ticker": "SKIPPER.NS",
@@ -9173,6 +9145,10 @@
       "name": "Suprajit Engineering Limited"
     },
     {
+      "ticker": "SUPREET.NS",
+      "name": "Supreet Chemicals Limited"
+    },
+    {
       "ticker": "SUPREME.NS",
       "name": "Supreme Holdings & Hospitality (India) Limited"
     },
@@ -9453,7 +9429,7 @@
       "name": "Transport Corporation of India Limited"
     },
     {
-      "ticker": "TCIEXP.NS",
+      "ticker": "TCIEXG.NS",
       "name": "TCI Express Limited"
     },
     {
@@ -9675,6 +9651,10 @@
     {
       "ticker": "TITAN.NS",
       "name": "Titan Company Limited"
+    },
+    {
+      "ticker": "TITANSEC.NS",
+      "name": "Titan Securities Limited"
     },
     {
       "ticker": "TMB.NS",
@@ -9995,10 +9975,6 @@
     {
       "ticker": "UNITEDTEA.NS",
       "name": "The United Nilgiri Tea Estates Company Limited"
-    },
-    {
-      "ticker": "UNIVAFOODS.NS",
-      "name": "Univa Foods Limited"
     },
     {
       "ticker": "UNIVASTU.NS",
@@ -10461,10 +10437,6 @@
       "name": "Wanbury Limited"
     },
     {
-      "ticker": "WARDINMOBI.NS",
-      "name": "Wardwizard Innovations & Mobility Limited"
-    },
-    {
       "ticker": "WATERBASE.NS",
       "name": "Waterbase Limited"
     },
@@ -10705,5 +10677,7 @@
       "name": "Zydus Wellness Limited"
     }
   ],
-  "count": 2676
+  "count": 2669,
+  "nse_count": 2669,
+  "bse_only_count": 0
 }
