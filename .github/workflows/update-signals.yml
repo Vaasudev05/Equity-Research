@@ -1,0 +1,53 @@
+name: Update Signals
+
+on:
+  schedule:
+    # 4:20 PM IST (10:50 UTC), Mon-Fri. Runs after the price job (4:00 PM IST)
+    # so the two never push to the repo at the same moment.
+    - cron: "50 10 * * 1-5"
+  workflow_dispatch: {}   # lets you trigger it manually from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-signals
+  cancel-in-progress: false
+
+jobs:
+  build-signals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests (informational - a failure here does not block the data)
+        continue-on-error: true
+        run: python -m unittest discover -s tests
+
+      - name: Build signals
+        run: python scripts/build_signals.py
+
+      - name: Send phone notification
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ALERT_TICKERS: ${{ secrets.ALERT_TICKERS }}
+        run: python scripts/notify.py
+
+      - name: Commit updated signals
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/signals.json data/symbol_map.json
+          git diff --staged --quiet || git commit -m "Auto-update signals $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
